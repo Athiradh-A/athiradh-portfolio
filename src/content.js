@@ -146,7 +146,7 @@ export const projects = [
     title: "Audio Deepfake Detection using CNN",
     category: "ML / Deep Learning",
     year: "TODO",
-    accent: "#7CFF6B",
+    accent: "#cd2c05",
     route: "/data-science",
     status: "Implemented",
     intro:
@@ -169,7 +169,7 @@ export const projects = [
     title: "Customer Subscription Churn Prediction",
     category: "Machine Learning",
     year: "TODO",
-    accent: "#4CC9F0",
+    accent: "#a22cea",
     route: "/data-science",
     status: "Implemented",
     intro:
@@ -190,7 +190,7 @@ export const projects = [
     title: "Mars Rover — ML Research Paper Implementation",
     category: "ML Research",
     year: "TODO",
-    accent: "#FF8A5C",
+    accent: "#0f10ce",
     route: "/data-science",
     status: "Implementation discussed",
     intro:
@@ -208,7 +208,7 @@ export const projects = [
     title: "Notes-Up — AI Study Gap Analyzer",
     category: "AI Application",
     year: "TODO",
-    accent: "#2EE6A8",
+    accent: "#BE2429",
     route: "/data-science",
     status: "Developed · ongoing improvements",
     intro:

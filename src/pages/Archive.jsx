@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { projects } from "../content.js";
 import Menu from "../components/Menu.jsx";
+import BackButton from "../components/BackButton.jsx";
 import Footer from "../components/Footer.jsx";
 
 const images = projects.flatMap((p) =>
@@ -37,6 +38,7 @@ export default function Archive() {
   return (
     <div className="archive-page">
       <Menu />
+      <BackButton fallback="/" />
       <main id="main" className="archive-main">
         <h1 className="archive-h1" data-rise>Archive</h1>
         <div className="archive-grid">

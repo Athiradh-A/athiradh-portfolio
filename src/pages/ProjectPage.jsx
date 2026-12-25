@@ -1,9 +1,9 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { projects, site } from "../content.js";
 import Menu from "../components/Menu.jsx";
+import BackButton from "../components/BackButton.jsx";
 import Footer from "../components/Footer.jsx";
 
-const clean = (v) => (v && v !== "TODO" ? v : "—");
 const gridClass = (i) => ["gp-wide", "gp-square", "gp-portrait", "gp-full", "gp-portrait", "gp-square"][i % 6];
 // Content order (galleryImgs) -> original Figma collage block classes
 const PHOTO_CLASSES = ["g4", "g10", "g8", "g1", "g2", "g3", "g5", "g6", "g7", "g9", "g11", "g12", "g13", "g14", "g15", "g16"];
@@ -19,6 +19,7 @@ export default function ProjectPage() {
   return (
     <div className={`projpage ${p.id === "photographs" ? "projpage-photos" : ""}`}>
       <Menu />
+      <BackButton fallback="/" />
       <main id="main" className="projpage-main">
         <header className="pp-head">
           <h1 data-rise>{p.title}</h1>

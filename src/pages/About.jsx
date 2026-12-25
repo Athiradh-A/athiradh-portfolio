@@ -1,11 +1,13 @@
 import { copy, experience, site, skills } from "../content.js";
 import Menu from "../components/Menu.jsx";
+import BackButton from "../components/BackButton.jsx";
 import Footer from "../components/Footer.jsx";
 
 export default function About() {
   return (
     <div className="about-page">
       <Menu />
+      <BackButton fallback="/" />
       <main id="main" className="about-main">
         <figure className="about-portrait">
           <img src={site.portrait} alt={`${site.name} — portrait`} />

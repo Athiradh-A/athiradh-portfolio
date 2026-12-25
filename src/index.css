@@ -827,3 +827,57 @@ figure { margin: 0; }
 /* Photographs collage: no black background */
 .photos-collage { background: transparent; }
 .photos-collage .g { background: transparent; }
+
+/* Back button (subpages) */
+.back-btn { position: fixed; top: 16px; left: 22px; z-index: 60; background: none; border: 0; padding: 6px 2px; font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: #fff; mix-blend-mode: difference; cursor: pointer; }
+
+/* Home screens: bottom-anchored title row + sticky stacking scroll */
+html, body { overflow-x: clip; }
+.hs-screen { position: sticky; top: 0; }
+.hs-line { top: auto; bottom: 26px; transform: none; align-items: baseline; }
+.hs-cat { text-transform: none; font-size: clamp(18px, 2vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+.hs-title { text-transform: none; font-size: clamp(28px, 3.6vw, 58px); }
+.hs-year { font-size: clamp(18px, 2vw, 30px); font-weight: 700; }
+.ds-home-screen .hs-title { font-size: clamp(44px, 8vw, 120px); }
+@media (max-width: 500px) {
+  .hs-line { bottom: 18px; }
+}
+
+/* Title row anchored to top of each project section (scrolls with its container) */
+.hs-line { top: 96px; bottom: auto; }
+@media (max-width: 500px) { .hs-line { top: 76px; } }
+
+/* Home contact section (previous orange contact style, restored at end of Home) */
+.hs-contact { background: #ff773d; color: #fff; }
+.hs-contact-inner { padding: 110px 22px 40px; height: 100%; display: flex; flex-direction: column; }
+.hs-contact-eyebrow { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.hs-contact-title { font-size: clamp(52px, 10vw, 150px); font-weight: 800; letter-spacing: -0.05em; line-height: .95; margin-top: 14px; }
+.hs-contact-email { margin-top: auto; font-size: clamp(22px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.03em; word-break: break-all; }
+.hs-contact-email:hover { text-decoration: underline; }
+.hs-contact-socials { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 18px; font-size: 17px; font-weight: 600; }
+.hs-contact-socials a:hover { text-decoration: underline; }
+
+/* Home finale: footer as full-screen contact section (per screenshot) */
+.home2 .site-footer { min-height: 100svh; display: flex; flex-direction: column; }
+.home2 .footer-name { margin-top: auto; }
+.home2 .footer-email { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .08em; }
+
+/* Footer/contact finale slides over the sticky stack */
+.home2 .site-footer { position: relative; z-index: 20; }
+
+/* DS heading: same style as other project headings */
+.ds-home-screen .hs-title { font-size: clamp(28px, 3.6vw, 58px); }
+
+/* Data Science page hero: black background */
+.ds-page .hs-intro { background: #000; color: #fff; }
+.ds-page .hs-name { color: #fff; }
+.ds-page .hs-intro-meta p { color: #fff; }
+
+/* Research block slides over sticky DS screens */
+.ds-research-block { position: relative; z-index: 20; }
+
+/* Contact page: pink ASCII background image */
+.contact-page { position: relative; background: #000; color: #fff; }
+.contact-bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.contact-page .contact-main, .contact-page .site-footer { position: relative; z-index: 1; }
+.contact-page .contact-email, .contact-page .contact-socials a { color: #fff; }

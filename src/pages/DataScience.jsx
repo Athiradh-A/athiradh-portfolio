@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
-import { copy, projects, researchExplorations, site } from "../content.js";
+import { copy, projects, researchExplorations } from "../content.js";
+import PixelImage from "../components/PixelImage.jsx";
 import Menu from "../components/Menu.jsx";
+import BackButton from "../components/BackButton.jsx";
 import Footer from "../components/Footer.jsx";
 
 const DS_IDS = ["audio-deepfake-detection", "churn-prediction", "mars-rover"];
@@ -11,7 +13,7 @@ function DSScreen({ p, index }) {
     <Link className="hs-screen" to={`/work/${p.id}`} data-cursor="View">
       <span className="hs-imgwrap">
         {p.hero?.src ? (
-          <img className="hs-img" src={p.hero.src} alt={p.hero.label || p.title} loading="lazy" />
+          <PixelImage className="hs-img" src={p.hero.src} alt={p.hero.label || p.title} />
         ) : (
           <span className="hs-placeholder">{p.title}</span>
         )}
@@ -29,11 +31,11 @@ export default function DataScience() {
   return (
     <div className="home2 ds-page">
       <Menu />
+      <BackButton fallback="/" />
       <section className="hs-intro" id="main">
         <h1 className="hs-name" data-rise>Data Science</h1>
         <div className="hs-intro-meta">
           <p>{copy.dataScienceIntro}</p>
-          <p>{site.name}</p>
         </div>
       </section>
 

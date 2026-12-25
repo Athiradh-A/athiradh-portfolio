@@ -63,6 +63,7 @@ export default function Shell() {
 
   // Route change: scroll top + quick wipe + re-init heading reveals
   useEffect(() => {
+    if (!firstRef.current) sessionStorage.setItem("spa-nav", "1");
     const staticTitles = { "/": null, "/work": "Work", "/about": "About", "/archive": "Archive", "/contact": "Contact", "/data-science": "Data Science" };
     const proj = location.pathname.startsWith("/work/") ? projects.find((p) => `/work/${p.id}` === location.pathname) : null;
     document.title = proj ? `${proj.title} — ${site.name}` : staticTitles[location.pathname] ? `${staticTitles[location.pathname]} — ${site.name}` : `${site.name} — Portfolio`;

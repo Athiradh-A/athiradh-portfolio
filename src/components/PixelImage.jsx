@@ -7,9 +7,10 @@ gsap.registerPlugin(ScrollTrigger);
 const STEPS = [12, 24, 48, 96];
 
 /**
- * Signature effect: image appears as a coarse pixel mosaic (canvas,
- * imageSmoothingEnabled = false, enlarging in steps), then sharpens
- * to the real image. Runs once per image when it enters the viewport.
+ * Scroll-scrubbed pixel mosaic: as the image travels through the viewport
+ * (0% = entering at bottom, 100% = leaving at top) the canvas mosaic
+ * sharpens 12 -> 24 -> 48 -> 96 blocks across, then the real image.
+ * Progress is tied to scroll position, not time.
  */
 export default function PixelImage({ src, alt, className = "", eager = false }) {
   const wrapRef = useRef(null);
@@ -19,54 +20,58 @@ export default function PixelImage({ src, alt, className = "", eager = false }) 
   useEffect(() => {
     const wrap = wrapRef.current, canvas = canvasRef.current, img = imgRef.current;
     if (!wrap || !canvas || !img) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
       canvas.style.display = "none";
       img.style.opacity = "1";
       return;
     }
 
-    let played = false;
-    const play = () => {
-      if (played || !img.naturalWidth) return;
-      played = true;
-      const ctx = canvas.getContext("2d");
-      ctx.imageSmoothingEnabled = false;
-      const tl = gsap.timeline();
-      STEPS.forEach((blocks, i) => {
-        tl.call(() => {
-          canvas.width = blocks;
-          canvas.height = Math.max(1, Math.round((blocks * img.naturalHeight) / img.naturalWidth));
-          ctx.imageSmoothingEnabled = false;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          canvas.style.display = "block";
-          canvas.style.opacity = "1";
-          img.style.opacity = "0";
-        });
-        tl.to({}, { duration: i === STEPS.length - 1 ? 0.08 : 0.16 });
-      });
-      tl.call(() => {
+    let lastStep = -1;
+    let progress = 0;
+
+    const draw = (p) => {
+      progress = p;
+      if (!img.naturalWidth) return;
+      if (p >= 0.98) {
         canvas.style.display = "none";
         img.style.opacity = "1";
-      });
-      tl.to({}, { duration: 0.05 });
+        lastStep = 99;
+        return;
+      }
+      const stepIdx = p < 0.3 ? 0 : p < 0.55 ? 1 : p < 0.8 ? 2 : 3;
+      if (stepIdx === lastStep) return;
+      lastStep = stepIdx;
+      const blocks = STEPS[stepIdx];
+      const ctx = canvas.getContext("2d");
+      canvas.width = blocks;
+      canvas.height = Math.max(1, Math.round((blocks * img.naturalHeight) / img.naturalWidth));
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.style.display = "block";
+      canvas.style.opacity = "1";
+      img.style.opacity = "0";
     };
 
     const st = ScrollTrigger.create({
       trigger: wrap,
-      start: "top 92%",
-      once: true,
-      onEnter: play,
+      start: "top bottom",
+      end: "top 15%",
+      scrub: true,
+      onUpdate: (self) => draw(self.progress),
+      onRefresh: (self) => draw(self.progress || 0),
     });
 
-    if (img.complete && img.naturalWidth) {
-      // already in view on load
-      const r = wrap.getBoundingClientRect();
-      if (r.top < window.innerHeight) play();
-    } else {
-      img.addEventListener("load", play, { once: true });
-    }
-    return () => { st.kill(); };
+    const onLoad = () => draw(progress);
+    if (img.complete && img.naturalWidth) draw(0);
+    else img.addEventListener("load", onLoad, { once: true });
+
+    return () => {
+      st.kill();
+      img.removeEventListener("load", onLoad);
+    };
   }, [src]);
 
   return (

@@ -1,11 +1,15 @@
 ﻿import { copy, site } from "../content.js";
 import Menu from "../components/Menu.jsx";
+import BackButton from "../components/BackButton.jsx";
 import Footer from "../components/Footer.jsx";
+import contactBg from "../assets/contact-bg.png";
 
 export default function Contact() {
   return (
     <div className="contact-page">
+      <img className="contact-bg" src={contactBg} alt="" aria-hidden="true" />
       <Menu />
+      <BackButton fallback="/" />
       <main id="main" className="contact-main">
         <h1 className="contact-h1" data-rise>Contact</h1>
         <p className="contact-lead">{copy.contactLead}</p>
@@ -16,7 +20,7 @@ export default function Contact() {
           ))}
         </nav>
       </main>
-      <Footer />
+      <Footer contact />
     </div>
   );
 }

@@ -10,17 +10,21 @@ const NAV = [
   { label: "Data Science", to: "/data-science" },
 ];
 
-export default function Footer() {
+/** Contact info (email + socials) only rendered when `contact` is true
+ *  (Home and Contact pages). All other pages get Nav + name only. */
+export default function Footer({ contact = false }) {
   return (
     <footer className="site-footer">
-      <a className="footer-email" href={`mailto:${site.email}`}>{site.email}</a>
+      {contact && <a className="footer-email" href={`mailto:${site.email}`}>{site.email}</a>}
       <div className="footer-cols">
-        <nav aria-label="Social">
-          <h2>Social</h2>
-          {site.socials.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer">/{s.label}</a>
-          ))}
-        </nav>
+        {contact && (
+          <nav aria-label="Social">
+            <h2>Social</h2>
+            {site.socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">/{s.label}</a>
+            ))}
+          </nav>
+        )}
         <nav aria-label="Footer">
           <h2>Nav</h2>
           {NAV.map((l) => <Link key={l.to} to={l.to}>/{l.label}</Link>)}

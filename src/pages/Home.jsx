@@ -81,7 +81,7 @@ export default function Home() {
 
       <section className="hs-intro" id="main">
         <span className="hs-imgwrap" aria-hidden="true">
-          <PixelImage className="hs-img" src={wavyImg} alt="" eager />
+          <img className="hs-img" src={wavyImg} alt="" />
         </span>
         <h1 ref={heroNameRef} className="hs-name" data-rise>{site.name}</h1>
         <div className="hs-intro-meta">
@@ -97,14 +97,14 @@ export default function Home() {
         <span className="hs-imgwrap">
           <PixelImage className="hs-img" src={dsScreenImg} alt="" eager />
         </span>
-        <span className="hs-line ds-big-line" style={{ color: "#2EE6A8" }}>
+        <span className="hs-line ds-big-line" style={{ color: "#ffffff" }}>
           <span className="hs-cat">ML / AI Projects</span>
           <span className="hs-title">Data Science</span>
-          <span className="hs-year">03</span>
+          <span className="hs-year">06</span>
         </span>
       </Link>
 
-      <Footer />
+      <Footer contact />
     </div>
   );
 }

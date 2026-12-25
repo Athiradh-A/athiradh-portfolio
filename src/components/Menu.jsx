@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { site } from "../content.js";
 
 const NAV = [
@@ -11,6 +11,8 @@ const NAV = [
 ];
 
 export default function Menu() {
+  const { pathname } = useLocation();
+  const showSocials = pathname === "/" || pathname === "/contact";
   const [open, setOpen] = useState(false);
   const btnRef = useRef(null);
   const overlayRef = useRef(null);
@@ -63,12 +65,14 @@ export default function Menu() {
               <NavLink key={l.to} to={l.to} end={l.to === "/"} onClick={() => setOpen(false)}>{l.label}</NavLink>
             ))}
           </nav>
+          {showSocials && (
           <div className="menu-socials">
             {site.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>
             ))}
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </div>
+          )}
         </div>
       )}
     </>
