@@ -884,3 +884,6 @@ html, body { overflow-x: clip; }
 
 /* Project subtext matches hero role line size */
 .hs-cat { font-size: 14px; }
+
+/* Project numbering matches subtext size too */
+.hs-year { font-size: 14px; }
